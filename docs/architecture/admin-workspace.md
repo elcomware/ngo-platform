@@ -95,3 +95,9 @@ contains public visual choices, not secrets.
 This increment requires generated types, role/navigation/token tests, CI
 migrations and production build. A full WCAG audit, cross-browser rendering,
 and a live admin screenshot review remain client-release gates.
+
+## Website Management Studio
+
+The Pages workspace is a supported collection custom view (`admin.components.views.workspace`, exact `/workspace` under the pages collection). Payload supplies the existing template and navigation; no additional template wrapper is mounted. The view checks the authenticated user's current stored editorial grant, queries with `overrideAccess: false`, and uses an allowlisted query model. Latest versions (`draft: true`) are queried separately from current published snapshots (`draft: false`, published status), so a saved draft over a live page is labelled Changes pending, not Draft only. Historical publication is not evidence of current publication. A live action exits browser preview mode through a validated same-origin slug; Preview uses the existing authenticated preview endpoint. Search and sort use English; native editor and Advanced list retain Payload's localisation, filters, bulk operations, revisions, rich text and media tools.
+
+The ten section types use Payload's documented `Block.admin.images.thumbnail` and group metadata. Original SVG diagrams in `public/admin-blocks` show representative layouts, not live renderings or NGO evidence. Block slugs and stored fields remain unchanged. CSS is scoped to the workspace and uses existing brand tokens, responsive nav and dark palette. No migration or dependency upgrade is intended for this UI increment.

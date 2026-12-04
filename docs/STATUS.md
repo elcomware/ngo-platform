@@ -48,3 +48,7 @@ Production hosting/domain/TLS, SMTP delivery and a client S3 bucket are not prov
 
 The public interface is English. EN/FR localisation fields and fallback exist in the CMS; a full translated interface and public language routing belong to a client release. Public Media is never private document storage. Enquiries are received and stored; no newsletter subscription, payment, donor ledger, staff HR, grant workflow or outbound campaign is implied. Those workflows have explicit deliverables in the [roadmap](roadmap/README.md).
 
+
+## Website Management Studio — first increment
+
+A1 continuation introduces a Pages workspace at `/admin/collections/pages/workspace`: server-side search, sorting, pagination, latest-version filters, current live-copy comparison, role-scoped editing links, saved preview and explicit live links. The existing native list remains available through Advanced list. Native create/edit/version/publish APIs and permission rules are retained. All ten existing page section types have original schematic thumbnails, descriptive labels and groups in Payload's supported block picker. No new data fields, dependencies, migrations, or CMS fork. Default English content is listed; localisation is handled by the native document editor. The illustrated picker is not a full drag-and-drop website canvas. Integration assertions cover latest drafts, live copies and anonymous denial; browser and CI acceptance must be verified on the actual revision before release.

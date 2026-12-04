@@ -16,6 +16,7 @@ function published(slug: PublishedSlug, fields: Field[]): CollectionConfig {
         'Save a draft for review. Publishing makes this content visible on the public website.',
       ...(slug === 'pages'
         ? {
+            components: { views: { workspace: { Component: '/admin/PagesWorkspace#PagesWorkspace', path: '/workspace', exact: true } } },
             preview: (doc: Record<string, unknown>) =>
               typeof doc.slug === 'string'
                 ? `/api/preview?collection=pages&slug=${encodeURIComponent(doc.slug)}`
@@ -43,7 +44,8 @@ function published(slug: PublishedSlug, fields: Field[]): CollectionConfig {
 const article = () => [image(), { ...rich('body'), localized: true }]
 export const publishedCollections: CollectionConfig[] = [
   published('pages', [
-    { name: 'layout', type: 'blocks', localized: true, blocks: contentBlocks, maxRows: 60 },
+    { name: 'layout', label: 'Page sections', type: 'blocks', localized: true, blocks: contentBlocks, maxRows: 60,
+      admin: { initCollapsed: true, description: 'Choose a section from the visual library. Expand to edit, or reorder sections to compose the page.' } },
     {
       name: 'seo',
       type: 'group',

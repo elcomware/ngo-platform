@@ -26,6 +26,7 @@ import { WorkspaceIcon as WorkspaceIcon_501e05ad7cf2c872c2cbe832626a8412 } from 
 import { WorkspaceLogo as WorkspaceLogo_501e05ad7cf2c872c2cbe832626a8412 } from '../../../admin/Workspace'
 import { LoginWelcome as LoginWelcome_587ff9a8e52c43e387298b01bf066426 } from '../../../admin/BrandIdentity'
 import { WorkspaceDashboardView as WorkspaceDashboardView_89e20155cba5571d6e117cf5f11c0cc2 } from '../../../admin/WorkspaceDashboardView'
+import { PagesWorkspace as PagesWorkspace_5304dcbca6d10e10aa0e432bdb2dfd43 } from '../../../admin/PagesWorkspace'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
@@ -59,6 +60,7 @@ export const importMap = {
   "/admin/Workspace#WorkspaceLogo": WorkspaceLogo_501e05ad7cf2c872c2cbe832626a8412,
   "/admin/BrandIdentity#LoginWelcome": LoginWelcome_587ff9a8e52c43e387298b01bf066426,
   "/admin/WorkspaceDashboardView#WorkspaceDashboardView": WorkspaceDashboardView_89e20155cba5571d6e117cf5f11c0cc2,
+  "/admin/PagesWorkspace#PagesWorkspace": PagesWorkspace_5304dcbca6d10e10aa0e432bdb2dfd43,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

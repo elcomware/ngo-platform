@@ -101,7 +101,7 @@ describe('least-privilege workspace navigation', () => {
   })
   it('exposes permitted editorial areas without administrative tools', () => {
     const paths = links(editor)
-    expect(paths).toContain('/admin/collections/pages')
+    expect(paths).toContain('/admin/collections/pages/workspace')
     expect(paths).toContain('/admin/collections/media')
     expect(paths).toContain('/admin/collections/programmes')
     expect(paths).not.toContain('/admin/collections/users')
@@ -112,7 +112,7 @@ describe('least-privilege workspace navigation', () => {
   it('keeps enquiry reviewers away from website editing and role administration', () => {
     const paths = links(enquiries)
     expect(paths).toContain('/admin/collections/enquiries')
-    expect(paths).not.toContain('/admin/collections/pages')
+    expect(paths).not.toContain('/admin/collections/pages/workspace')
     expect(paths).not.toContain('/admin/collections/roles')
   })
   it('shows owner tools and never invents unfinished donor/HR modules', () => {
