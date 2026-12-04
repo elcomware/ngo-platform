@@ -57,7 +57,10 @@ describe('workspace sidebar CSS integration', () => {
     const css = readFileSync(new URL('../../src/admin/workspace.css', import.meta.url), 'utf8')
     const navigationRule = css.match(/\.nav\.ngo-nav\s*\{([^}]+)\}/)?.[1]
     expect(navigationRule).toMatch(/opacity:\s*1\s*!important;/)
-    expect(css).toContain('.template-default:has(.ngo-nav) .template-default__nav-toggler {display:none!important;}')
+    // Payload renders the wrapper outside .template-default, so a nested
+    // :has(.ngo-nav) selector never matches the redundant toggle.
+    expect(css).toContain('.template-default__nav-toggler-wrapper {display:none!important;}')
+    expect(css).not.toContain('.template-default:has(.ngo-nav) .template-default__nav-toggler')
   })
 })
 
