@@ -1,15 +1,16 @@
 import {
   ArrowRight, BookOpenText, CalendarRange, ClipboardList, ExternalLink, FileClock,
   FilePenLine, FileText, HeartHandshake, ImagePlus, Inbox, LayoutGrid, Palette,
-  Plus, Settings2, ShieldCheck, Sparkles, type LucideIcon,
+  Plus, Settings2, ShieldCheck, type LucideIcon,
 } from 'lucide-react'
 import { createLocalReq, type Payload, type TypedUser } from 'payload'
-import { can, type Principal } from '../platform/permissions'
+import { can, canPublish, type Principal } from '../platform/permissions'
 import { resolvePrincipal } from '../cms/access'
 import { workspaceStyleSheet } from './workspace-tokens'
 import { readWorkspaceBrand } from './BrandIdentity'
 import { BrandSymbol } from './BrandMark'
 import { ConstituentWorkspace } from './ConstituentWorkspace'
+import { AccessStatus } from './AccessStatus'
 
 type Summary = { label: string; value: number | null; href: string; icon: LucideIcon; note: string }
 type RecentPage = { id: string | number; title: string; status: string; updatedAt: string }
@@ -59,12 +60,13 @@ export function dashboardActions(principal: Principal | null): QuickAction[] {
   const actions: QuickAction[] = []
   if (can(principal, 'content.edit')) actions.push(
     { label: 'Create a page', href: '/admin/collections/pages/create', icon: Plus, detail: 'Build a new page with reusable sections' },
-    { label: 'Review content', href: '/admin/collections/pages', icon: FilePenLine, detail: 'Draft, preview and publish approved work' },
+    { label: 'Review content', href: '/admin/collections/pages', icon: FilePenLine,
+      detail: canPublish(principal) ? 'Review drafts and publish approved pages' : 'Edit and preview drafts for a publisher' },
   )
   if (can(principal, 'media.manage'))
     actions.push({ label: 'Add media', href: '/admin/collections/media/create', icon: ImagePlus, detail: 'Upload an approved public image or PDF' })
   if (can(principal, 'branding.manage'))
-    actions.push({ label: 'Brand appearance', href: '/admin/globals/branding', icon: Palette, detail: 'Change fonts, colours, spacing and shape' })
+    actions.push({ label: 'Brand appearance', href: '/admin/globals/branding', icon: Palette, detail: 'Manage the organisation’s approved theme settings' })
   if (can(principal, 'enquiries.read') || can(principal, 'enquiries.manage'))
     actions.push({ label: 'Review enquiries', href: '/admin/collections/enquiries', icon: Inbox, detail: 'Read messages received from the website' })
   return actions.slice(0, 4)
@@ -102,16 +104,16 @@ export async function Workspace({ payload, user }: { payload: Payload; user: Typ
   return <section className="ngo-workspace" aria-labelledby="workspace-title">
     <style data-ngo-workspace-tokens>{workspaceStyleSheet(branding)}</style>
     <div className="ngo-workspace__meta">
-      <span><LayoutGrid size={15} aria-hidden="true"/> Workspace overview</span>
+      <span><LayoutGrid size={15} aria-hidden="true"/> Administration / Overview</span>
       <a href="/" target="_blank" rel="noopener noreferrer">
         Open public site <ExternalLink size={15} aria-hidden="true"/>
       </a>
     </div>
     <div className="ngo-workspace__hero">
       <div className="ngo-workspace__hero-content">
-        <div className="ngo-workspace__eyebrow"><Sparkles size={14} aria-hidden="true"/> YOUR DIGITAL WORKSPACE</div>
-        <h1 id="workspace-title">Make every action<br/><em>move the mission.</em></h1>
-        <p>Welcome to <strong>{name}</strong>. Your content, people and tools are organised in one place—so your team can focus on what matters.</p>
+        <div className="ngo-workspace__eyebrow"><LayoutGrid size={14} aria-hidden="true"/> ORGANISATION OVERVIEW</div>
+        <h1 id="workspace-title">Your workspace.</h1>
+        <p><strong>{name}</strong> · Manage your website, content and organisational work with a clear overview of what matters today.</p>
         <div className="ngo-workspace__hero-actions">
           {showContent && <a href="/admin/collections/pages/create" className="ngo-workspace__button ngo-workspace__button--primary">
             <Plus size={18} aria-hidden="true"/> New page
@@ -141,6 +143,11 @@ export async function Workspace({ payload, user }: { payload: Payload; user: Typ
         <ArrowRight className="ngo-workspace__stat-arrow" size={17} aria-hidden="true"/>
       </a>)}
     </div>}
+    <AccessStatus
+      isOwner={principal?.owner === true}
+      mayEdit={can(principal, 'content.edit')}
+      mayPublish={canPublish(principal)}
+    />
     <div className="ngo-workspace__body-grid">
       <div className="ngo-workspace__panel">
         <div className="ngo-workspace__panel-heading">

@@ -21,6 +21,7 @@ An increment meets the Definition of Done when its demonstrated workflow works e
 | 0. Website and CMS foundation | 0.1–0.2 | Reusable demonstration, protected editorial workflow and deployment/recovery baseline |
 | 0.3 Existing-system interoperability | 0.3 | Optional CiviCRM read-only connector, provider contract and protected dashboard; no donor import or writeback |
 | 0.4 Premium administration | 0.4 | Role-aware Elcomware admin shell, branded login, live dashboard, shared design tokens and Windows development fixes |
+| 0.5 Workspace consistency and access clarity | 0.5 | Unified staff typography, restrained component tokens, a task-first dashboard, honest role copy and a voluntary session check |
 | 1. Client website launch | 1.1–1.2 | Branded content reviewed in staging, then a public client site with measured handoff |
 | 2. Community engagement | 2.1–2.2 | Enquiry ownership, event registration and consent-aware communications |
 | 3. Donors and fundraising | 3.1–3.2 | One hosted giving provider, reconciliation, donor history and campaign reporting |
@@ -84,6 +85,18 @@ For parity decisions, see [Drupal/CiviCRM capability map](../integrations/drupal
 **Compatibility rule:** The redesign uses Payload's documented extension points rather than patching Payload internals. One narrow dependency on the exported but internal-tagged useNav hook is isolated behind the WorkspaceNavigationClient component and must be revalidated for major upgrades. See [admin architecture and rollback plan](../architecture/admin-workspace.md).
 
 **Not yet included:** Full custom per-collection editors, multi-instance reporting, a tenant-management page, or client-ready donor/grant/HR modules. Live screenshot review and cross-browser accessibility remain client acceptance gates.
+
+## Phase 0.5 — Workspace consistency and access clarity
+
+**Sprint goal:** Make the staff interface more useful and visually coherent without changing Payload's public theme choices, authorisation rules, database schema or editing engine. All staff pages share one sans-serif UI family and related corner tokens; the dashboard becomes task-focused rather than marketing-led.
+
+| Story | Acceptance for sprint review |
+| --- | --- |
+| P0-15. Disciplined UI design | Website and administration retain rebrandable primary/accent colours, but staff surfaces use a consistent sans-serif family, restrained neutral backgrounds, a compact headline and limited control/surface radius values. No hardcoded organisation identity is introduced. |
+| P0-16. Access clarity | An owner sees full owner status and the self-owner protection rule; an editor is told to prepare drafts, not to publish. A staff member can voluntarily check whether their Payload sign-in is currently active, without exposing a token or granting extra privileges. |
+| P0-17. Preserve safety and testability | Database-stored grants and role checks remain unchanged. Verify owner status and rights against a read-only local database check, typecheck, tests, migration/integration CI and production build. |
+
+**Remaining investigation:** A specific operation returning 401 or 403 requires its exact route, action, account role and response timestamp to distinguish session expiry from an intentional role restriction or application defect. Do not claim the entire permissions problem is fixed until it is reproduced and retested. Later client reviews should include editing forms, media library filtering, approval workflows and keyboard access in the CMS.
 
 ## Phase 1 — Client website launch
 

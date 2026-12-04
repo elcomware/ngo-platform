@@ -18,15 +18,15 @@
   --ngo-space: 20px;
   --ngo-space-lg: 32px;
   --ngo-max-content: 1480px;
-  --ngo-canvas: #f5f7f5;
+  --ngo-canvas: #f7f8f7;
   --ngo-paper: #ffffff;
-  --ngo-muted-paper: #f2f6f3;
-  --ngo-ink: #1d352d;
-  --ngo-muted: #62786c;
-  --ngo-border: #dce7df;
+  --ngo-muted-paper: #f1f4f2;
+  --ngo-ink: #20312a;
+  --ngo-muted: #52665a;
+  --ngo-border: #dfe6e1;
   --ngo-deep: #12342e;
   --ngo-deep-border: rgba(255,255,255,.13);
-  --ngo-shadow: 0 12px 28px rgba(24,49,38,.055);
+  --ngo-shadow: 0 6px 20px rgba(24,49,38,.045);
 }
 [data-theme="dark"] {
   --ngo-canvas: #111e19;
@@ -120,21 +120,21 @@
 .ngo-workspace__meta span,.ngo-workspace__meta a{display:inline-flex;align-items:center;gap:8px;}
 .ngo-workspace__meta a{color:var(--ngo-ink);text-decoration:none;}
 .ngo-workspace__meta a:hover{text-decoration:underline;}
-.ngo-workspace__hero{border-radius:var(--ngo-radius-lg);background:var(--ngo-deep);color:white;display:grid;grid-template-columns:minmax(0,1fr) 240px;overflow:hidden;position:relative;min-height:300px;}
-.ngo-workspace__hero-content{padding:clamp(25px,4vw,54px);z-index:1;max-width:740px;align-self:center;}
-.ngo-workspace__eyebrow{display:inline-flex;align-items:center;gap:8px;color:#cce4d3;font-size:10px;font-weight:800;letter-spacing:.17em;}
-.ngo-workspace__hero h1{font-family:var(--ngo-heading-font);font-size:clamp(31px,4.5vw,55px);line-height:1.1;font-weight:600;letter-spacing:-.043em;color:white;margin:16px 0 15px;}
+.ngo-workspace__hero{border-radius:var(--ngo-radius-lg);background:var(--ngo-deep);color:white;display:grid;grid-template-columns:minmax(0,1fr) 180px;overflow:hidden;position:relative;min-height:245px;}
+.ngo-workspace__hero-content{padding:clamp(24px,3vw,42px);z-index:1;max-width:740px;align-self:center;}
+.ngo-workspace__eyebrow{display:inline-flex;align-items:center;gap:8px;color:#e0e9e3;font-size:11px;font-weight:700;letter-spacing:.1em;}
+.ngo-workspace__hero h1{font-family:var(--ngo-body-font);font-size:clamp(30px,3.6vw,45px);line-height:1.12;font-weight:730;letter-spacing:-.035em;color:white;margin:12px 0 13px;}
 .ngo-workspace__hero h1 em{color:#d5e6ce;font-weight:500;}
-.ngo-workspace__hero p{color:#d2e2d8;font-size:14px;line-height:1.75;max-width:520px;margin:0;}
+.ngo-workspace__hero p{color:#e0e9e3;font-size:14px;line-height:1.65;max-width:580px;margin:0;}
 .ngo-workspace__hero strong{color:white;}
 .ngo-workspace__hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px;}
 .ngo-workspace__button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:10px 17px;border-radius:var(--ngo-radius-md);text-decoration:none;font-size:12px;font-weight:730;transition:transform .12s ease,background .12s ease;}
 .ngo-workspace__button:hover{transform:translateY(-1px);text-decoration:none;}
-.ngo-workspace__button--primary{background:var(--ngo-highlight);color:var(--ngo-highlight-ink);}
+.ngo-workspace__button--primary{background:#fff;color:var(--ngo-deep);}
 .ngo-workspace__button--quiet{color:white;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);}
-.ngo-workspace__button--primary:hover{color:var(--ngo-highlight-ink);}
+.ngo-workspace__button--primary:hover{background:#eaf0ec;color:var(--ngo-deep);}
 .ngo-workspace__button--quiet:hover{color:white;background:rgba(255,255,255,.17);}
-.ngo-workspace__hero-art{position:relative;overflow:hidden;min-height:230px;display:grid;place-items:center;}
+.ngo-workspace__hero-art{position:relative;overflow:hidden;min-height:195px;display:grid;place-items:center;opacity:.75;}
 .ngo-workspace__art-ring{position:absolute;border-radius:50%;border:1px solid rgba(232,247,237,.23);}
 .ngo-workspace__art-ring--outer{height:360px;width:360px;}
 .ngo-workspace__art-ring--inner{height:235px;width:235px;background:rgba(255,255,255,.035);}
@@ -142,11 +142,11 @@
 .ngo-workspace__art-spark{position:absolute;border-radius:50%;height:8px;width:8px;background:var(--ngo-highlight);}
 .ngo-workspace__art-spark--one{top:42px;left:15%;}
 .ngo-workspace__art-spark--two{bottom:54px;right:14%;height:5px;width:5px;background:#d5e6ce;}
-.ngo-workspace__stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0 28px;}
+.ngo-workspace__stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 18px;}
 .ngo-workspace__stat{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;border:1px solid var(--ngo-border);background:var(--ngo-paper);border-radius:var(--ngo-radius-lg);padding:var(--ngo-space);box-shadow:var(--ngo-shadow);min-width:0;text-decoration:none;color:var(--ngo-ink);}
 .ngo-workspace__stat:hover{border-color:var(--ngo-brand);text-decoration:none;color:var(--ngo-ink);}
 .ngo-workspace__stat-icon{display:grid;place-items:center;width:37px;height:37px;background:var(--ngo-muted-paper);color:var(--ngo-brand);border-radius:var(--ngo-radius-md);margin-bottom:6px;}
-.ngo-workspace__stat-value{font-size:clamp(27px,3vw,35px);font-weight:760;letter-spacing:-.04em;line-height:1.12;font-variant-numeric:tabular-nums;}
+.ngo-workspace__stat-value{font-size:clamp(27px,3vw,33px);font-weight:750;letter-spacing:-.03em;line-height:1.12;font-variant-numeric:tabular-nums;}
 .ngo-workspace__stat strong{font-size:12px;font-weight:750;}
 .ngo-workspace__stat small{color:var(--ngo-muted);font-size:11px;}
 .ngo-workspace__stat-arrow{position:absolute;top:21px;right:16px;color:var(--ngo-muted);}
@@ -155,15 +155,15 @@
 .ngo-workspace__panel{padding:var(--ngo-space);}
 .ngo-workspace__panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--ngo-border);padding:0 0 17px;margin-bottom:7px;}
 .ngo-workspace__panel-heading>svg{color:var(--ngo-muted);}
-.ngo-workspace__panel-kicker{color:var(--ngo-muted);font-size:9px;font-weight:800;letter-spacing:.16em;}
-.ngo-workspace__panel-heading h2{font-size:19px;font-family:var(--ngo-heading-font);font-weight:600;letter-spacing:-.03em;margin:5px 0 0;color:var(--ngo-ink);}
+.ngo-workspace__panel-kicker{color:var(--ngo-muted);font-size:10px;font-weight:730;letter-spacing:.11em;}
+.ngo-workspace__panel-heading h2{font-size:18px;font-family:var(--ngo-body-font);font-weight:750;letter-spacing:-.02em;margin:5px 0 0;color:var(--ngo-ink);}
 .ngo-workspace__action-list,.ngo-workspace__recent{display:flex;flex-direction:column;}
 .ngo-workspace__action,.ngo-workspace__recent-row{display:flex;align-items:center;gap:14px;padding:15px 4px;border-bottom:1px solid var(--ngo-border);text-decoration:none;color:var(--ngo-ink);}
 .ngo-workspace__action:last-child,.ngo-workspace__recent-row:last-child{border-bottom:0;}
 .ngo-workspace__action:hover,.ngo-workspace__recent-row:hover{color:var(--ngo-ink);text-decoration:none;background:var(--ngo-muted-paper);border-radius:var(--ngo-radius-md);}
 .ngo-workspace__action>span:nth-child(2){display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;}
 .ngo-workspace__action-icon,.ngo-workspace__recent-glyph{display:grid;place-items:center;flex:0 0 auto;width:42px;height:42px;background:var(--ngo-muted-paper);border-radius:var(--ngo-radius-md);color:var(--ngo-brand);}
-.ngo-workspace__action strong,.ngo-workspace__recent-row strong{font-size:12px;font-weight:720;}
+.ngo-workspace__action strong,.ngo-workspace__recent-row strong{font-size:13px;font-weight:700;}
 .ngo-workspace__action small,.ngo-workspace__recent-row small{color:var(--ngo-muted);font-size:11px;line-height:1.45;}
 .ngo-workspace__action>svg:last-child{color:var(--ngo-muted);flex:0 0 auto;}
 .ngo-workspace__recent-main{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;}
@@ -255,4 +255,76 @@
 }
 @media(prefers-reduced-motion:reduce){
   .ngo-workspace__button,.ngo-nav__item{transition:none;}
+}
+
+
+/* Staff UI maturity pass: single font family and disciplined, reusable surfaces.
+   Organisation-specific branding still flows through the validated --ngo-* tokens. */
+.template-default,
+.auth {
+  font-family:var(--ngo-body-font);
+}
+.ngo-workspace__integration h2,
+.ngo-login-intro__copy h1 {
+  font-family:var(--ngo-body-font);
+  letter-spacing:-.025em;
+  font-weight:720;
+}
+.ngo-workspace__integration h2 {font-size:19px;}
+.ngo-login-intro__copy h1 {font-size:clamp(29px,3.5vw,41px);}
+.ngo-workspace__hero-art .ngo-workspace__art-ring--outer {
+  width:300px;height:300px;border-color:rgba(232,247,237,.16);
+}
+.ngo-workspace__hero-art .ngo-workspace__art-ring--inner {
+  width:205px;height:205px;
+}
+.ngo-workspace__art-mark {width:125px;height:125px;}
+.ngo-workspace__meta {font-size:12px;}
+
+/* Honest account status, from server-resolved grants and a user-initiated
+   session check. This panel never changes permissions. */
+.ngo-access {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:16px var(--ngo-space);
+  margin:0 0 22px;
+  background:var(--ngo-paper);
+  border:1px solid var(--ngo-border);
+  border-radius:var(--ngo-radius-lg);
+  color:var(--ngo-ink);
+}
+.ngo-access__symbol {
+  display:grid;place-items:center;flex:0 0 auto;
+  width:40px;height:40px;
+  color:var(--ngo-brand);
+  background:var(--ngo-muted-paper);
+  border-radius:var(--ngo-radius-md);
+}
+.ngo-access__copy {flex:1;min-width:0;}
+.ngo-access__copy strong {display:block;font-size:13px;font-weight:750;}
+.ngo-access__copy p {font-size:12px;line-height:1.55;color:var(--ngo-muted);margin:4px 0 0;}
+.ngo-access__copy .ngo-access__message {
+  display:flex;align-items:center;gap:7px;font-weight:650;
+  color:var(--ngo-ink);flex-wrap:wrap;
+}
+.ngo-access__controls {display:flex;gap:7px;align-items:center;flex-wrap:wrap;}
+.ngo-access__controls :is(button,a) {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid var(--ngo-border);color:var(--ngo-ink);
+  background:var(--ngo-paper);border-radius:var(--ngo-radius-md);
+  padding:10px 12px;min-height:40px;white-space:nowrap;
+  text-decoration:none;font:650 12px var(--ngo-body-font);
+  cursor:pointer;
+}
+.ngo-access__controls :is(button,a):hover {background:var(--ngo-muted-paper);text-decoration:none;}
+.ngo-access__controls button:disabled {opacity:.6;cursor:progress;}
+.ngo-access :is(button,a):focus-visible {outline:3px solid var(--ngo-ring);outline-offset:2px;}
+@media(max-width:900px) {
+  .ngo-access {align-items:flex-start;flex-wrap:wrap;}
+  .ngo-access__controls {width:100%;margin-left:55px;}
+}
+@media(max-width:550px) {
+  .ngo-access__controls {margin-left:0;}
+  .ngo-access__controls :is(button,a) {flex:1;}
 }
