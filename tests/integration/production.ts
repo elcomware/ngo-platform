@@ -1,0 +1,246 @@
+import 'dotenv/config'
+import { randomUUID } from 'node:crypto'
+import { themeStyle, type ThemeSettings } from '../../src/platform/theme'
+
+class CheckFailure extends Error {}
+function requireCheck(condition: unknown, message: string): asserts condition {
+  if (!condition) throw new CheckFailure(message)
+}
+
+async function verifyProduction() {
+  const configured = process.env.INTEGRATION_BASE_URL || process.env.SERVER_URL
+  const email = process.env.BOOTSTRAP_EMAIL
+  const password = process.env.BOOTSTRAP_PASSWORD
+  requireCheck(
+    configured && email && password,
+    'Set the test server URL and owner bootstrap credentials.',
+  )
+  const base = new URL(configured).origin
+  const origin = new URL(process.env.SERVER_URL || configured).origin
+  let cookie = ''
+  const request = (path: string, method = 'GET', body?: object, authenticated = false) =>
+    fetch(new URL(path, base), {
+      method,
+      redirect: 'manual',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(60_000),
+      headers: {
+        origin,
+        ...(body ? { 'content-type': 'application/json' } : {}),
+        ...(authenticated ? { cookie } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    })
+  const status = (response: Response, expected: number, operation: string) =>
+    requireCheck(
+      response.status === expected,
+      `${operation} returned HTTP ${response.status}; expected ${expected}.`,
+    )
+  const markup = async (path: string, authenticated = false) => {
+    const response = await request(path, 'GET', undefined, authenticated)
+    status(response, 200, `GET ${path}`)
+    requireCheck(
+      response.headers.get('content-type')?.includes('text/html'),
+      `GET ${path} did not return HTML.`,
+    )
+    // Check server-rendered elements independently of any serialized React payload.
+    return (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+  }
+  const readBranding = async () => {
+    const response = await request('/api/globals/branding?depth=0', 'GET', undefined, true)
+    status(response, 200, 'Read branding')
+    return (await response.json()) as ThemeSettings
+  }
+  const writePreset = async (preset: ThemeSettings['preset']) => {
+    const response = await request('/api/globals/branding', 'POST', { preset }, true)
+    status(response, 200, 'Update branding')
+  }
+  const homeColors = async () => {
+    const bodyTag = (await markup('/')).match(/<body\b[^>]*>/i)?.[0] || ''
+    const color = (key: string) =>
+      bodyTag.match(new RegExp(`--color-${key}:\\s*(#[a-f0-9]{6})`, 'i'))?.[1]?.toLowerCase()
+    requireCheck(
+      color('primary') && color('accent'),
+      'Homepage body is missing rendered brand colours.',
+    )
+    return [color('primary'), color('accent')].join('/')
+  }
+  const expectedColors = (branding: ThemeSettings) => {
+    const css = themeStyle(branding)
+    return [css['--color-primary'], css['--color-accent']].join('/').toLowerCase()
+  }
+  const slug = `live-check-${randomUUID()}`
+  const title = `Page ${slug}`
+  const heading = `Community publishing check ${slug}`
+  let pageID: number | undefined
+  let pageWriteAttempted = false
+  let originalPreset: ThemeSettings['preset']
+  let temporaryPreset: ThemeSettings['preset']
+  let originalColors: string | undefined
+  const cleanup: string[] = []
+  try {
+    const login = await request('/api/users/login', 'POST', { email, password })
+    status(login, 200, 'Owner sign-in')
+    cookie = login.headers
+      .getSetCookie()
+      .map((value) => value.split(';', 1)[0])
+      .join('; ')
+    requireCheck(
+      cookie && (await login.json()).user?.owner === true,
+      'Owner sign-in did not issue an owner session.',
+    )
+    console.log('PASS owner login over HTTP')
+
+    const dashboard = await markup('/admin', true)
+    requireCheck(
+      /<h1\b[^>]*id="workspace-title"/i.test(dashboard) &&
+        dashboard.includes('aria-label="Workspace shortcuts"') &&
+        dashboard.includes('/admin/collections/pages'),
+      'Authenticated dashboard HTML did not contain the workspace and page shortcut.',
+    )
+    console.log('PASS authenticated admin dashboard HTML')
+
+    pageWriteAttempted = true
+    const created = await request(
+      '/api/pages?depth=0',
+      'POST',
+      {
+        title,
+        slug,
+        _status: 'published',
+        layout: [
+          {
+            blockType: 'hero',
+            variant: 'minimal',
+            heading,
+            body: 'This page verifies published block rendering.',
+          },
+        ],
+      },
+      true,
+    )
+    status(created, 201, 'Publish disposable page')
+    const page = (await created.json()).doc
+    requireCheck(
+      page?.slug === slug && Number.isInteger(page.id) && page._status === 'published',
+      'Page creation did not return the published fixture.',
+    )
+    pageID = page.id
+    const edit = await markup(`/admin/collections/pages/${pageID}`, true)
+    requireCheck(
+      /<form\b/i.test(edit) && /id="field-title"/.test(edit) && /id="field-slug"/.test(edit),
+      'Authenticated page form HTML did not expose editable title and slug fields.',
+    )
+    console.log('PASS published CMS page and authenticated edit form HTML')
+
+    const rendered = await markup(`/${slug}`)
+    requireCheck(
+      rendered.includes('hero--minimal') &&
+        rendered.includes(heading) &&
+        rendered.includes('This page verifies published block rendering.'),
+      'Public page HTML did not render the new hero block.',
+    )
+    console.log('PASS public rendering of a newly published structured page')
+    const denied = await request(`/api/preview?collection=pages&slug=${slug}`)
+    status(denied, 403, 'Anonymous draft preview')
+    console.log('PASS anonymous preview denied')
+
+    const branding = await readBranding()
+    requireCheck(
+      branding.preset === 'forest' || branding.preset === 'ocean' || branding.preset === 'earth',
+      'Unknown initial branding preset.',
+    )
+    originalPreset = branding.preset
+    originalColors = await homeColors()
+    requireCheck(
+      originalColors === expectedColors(branding),
+      'Initial homepage colours differ from published branding.',
+    )
+    const next = (['ocean', 'earth', 'forest'] as const).find(
+      (preset) =>
+        preset !== branding.preset && expectedColors({ ...branding, preset }) !== originalColors,
+    )
+    requireCheck(next, 'Explicit colour overrides mask every available branding preset.')
+    temporaryPreset = next
+    await writePreset(next)
+    requireCheck(
+      (await homeColors()) === expectedColors({ ...branding, preset: next }),
+      'Homepage did not adopt the updated runtime preset.',
+    )
+    console.log('PASS live homepage branding change')
+
+    const pdf = await request('/api/media/file/community-activity-worksheet.pdf')
+    status(pdf, 200, 'Published worksheet')
+    const bytes = Buffer.from(await pdf.arrayBuffer())
+    requireCheck(
+      pdf.headers.get('content-type')?.includes('application/pdf') &&
+        bytes.length > 5 &&
+        bytes.subarray(0, 5).toString() === '%PDF-',
+      'Worksheet response did not contain a PDF.',
+    )
+    console.log('PASS public PDF content and signature')
+  } finally {
+    if (cookie && temporaryPreset && originalPreset) {
+      try {
+        const current = await readBranding()
+        if (current.preset === temporaryPreset) await writePreset(originalPreset)
+        else
+          requireCheck(
+            current.preset === originalPreset,
+            'Another operator changed branding during the live check.',
+          )
+        requireCheck(
+          (await readBranding()).preset === originalPreset && (await homeColors()) === originalColors,
+          'Original branding was not restored.',
+        )
+      } catch {
+        cleanup.push('restore original branding')
+      }
+    }
+    if (cookie && pageWriteAttempted) {
+      try {
+        // Recover a committed create whose HTTP response was interrupted. Match the unique fixture slug and title.
+        if (pageID === undefined) {
+          const result = await request(
+            `/api/pages?where[slug][equals]=${slug}&depth=0`,
+            'GET',
+            undefined,
+            true,
+          )
+          status(result, 200, 'Look up disposable page')
+          const match = (await result.json()).docs?.find(
+            (row: { slug: string; title: string }) => row.slug === slug && row.title === title,
+          )
+          if (match) pageID = match.id
+        }
+        if (pageID !== undefined)
+          status(
+            await request(`/api/pages/${pageID}`, 'DELETE', undefined, true),
+            200,
+            'Delete disposable page',
+          )
+        status(await request(`/${slug}`), 404, 'Deleted test page')
+      } catch {
+        cleanup.push('remove disposable page')
+      }
+    }
+    if (cookie) {
+      try {
+        status(await request('/api/users/logout', 'POST', {}, true), 200, 'Session logout')
+      } catch {
+        cleanup.push('close test owner session')
+      }
+    }
+    requireCheck(!cleanup.length, `Cleanup failed: ${cleanup.join(', ')}.`)
+  }
+  console.log('PASS original branding restored, disposable page removed and owner session closed')
+}
+
+verifyProduction().catch((error) => {
+  console.error(
+    error instanceof CheckFailure
+      ? error.message
+      : 'Live HTTP verification failed. Inspect the test server and endpoint availability.',
+  )
+  process.exitCode = 1
+})

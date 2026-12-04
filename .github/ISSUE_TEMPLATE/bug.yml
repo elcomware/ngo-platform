@@ -1,0 +1,24 @@
+name: Bug report
+description: Report an unexpected result in the website, CMS or deployment tools.
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Use fictional data in this public issue. For a vulnerability or private-data exposure, follow the repository security policy.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the page or command and the affected role. Redact credentials and personal records.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit and environment

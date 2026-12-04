@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><mask id="cut"><rect width="48" height="48" fill="#fff"/><path d="M6 22 22 6M4 28l16 16m7-5 12-12" fill="none" stroke="#000" stroke-width="1.6"/></mask></defs>
+  <g fill="#123a30" mask="url(#cut)">
+    <path d="M23 23H3C3 12 12 3 23 3v20Z"/>
+    <path d="M25 23c0-11 9-20 20-20 0 11-9 20-20 20Z"/>
+    <path d="M3 25h20v20C12 45 3 36 3 25Z"/>
+    <path d="M25 25h20c0 11-9 20-20 20V25Z"/>
+  </g>
+</svg>

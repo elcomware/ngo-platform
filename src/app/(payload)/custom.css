@@ -1,0 +1,11 @@
+.ngo-workspace{border:1px solid var(--theme-elevation-150);border-radius:12px;padding:28px;margin:0 0 30px;background:var(--theme-elevation-0)}
+.ngo-workspace__label{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:600;color:var(--theme-elevation-600)}
+.ngo-workspace h1{font-size:clamp(24px,3vw,38px);margin:12px 0;letter-spacing:-.035em}
+.ngo-workspace p{max-width:65ch;color:var(--theme-elevation-650);line-height:1.65}
+.ngo-workspace__actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.ngo-workspace__actions a{padding:11px 16px;border:1px solid var(--theme-elevation-250);border-radius:6px;text-decoration:none;font-size:14px;font-weight:600}
+.ngo-workspace__actions a:hover{background:var(--theme-elevation-100)}
+.ngo-workspace__actions a:focus-visible{outline:3px solid #efaa42;outline-offset:3px}
+.ngo-workspace__logo{display:flex;align-items:center;gap:12px;font-weight:650;font-size:23px;line-height:1.2;margin:12px 0}
+.ngo-workspace__login{text-align:center;margin:0 0 28px}.ngo-workspace__login p{font-size:14px;line-height:1.7;color:var(--theme-elevation-650)}
+

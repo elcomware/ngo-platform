@@ -1,0 +1,8 @@
+# Documentation and operations lane task
+
+Read AGENTS.md, contracts.md and design spec. Own docs/roadmap, docs/guides, docs/architecture, .github, Dockerfile, compose.yaml, .dockerignore only. Build a complete pragmatic Scrum roadmap and operator/customisation guides for a reusable NGO platform; initial Phase0 website/CMS then client website launch, community engagement, donor/fundraising, volunteers/partners, grants, workforce/governance, reporting/hardening. Every phase must end with usable client-visible value, precise user stories, acceptance, dependencies, excluded promises and measurable release gates. Distinguish technical foundation from built operational modules. Set indicative sprint size/capacity as estimates, not promises.
+
+Create Docker multi-stage Next.js standalone app setup, PostgreSQL compose, upload persistence config or S3 envs, health checks; CI on Linux: npm ci, generate types/importmap, typecheck, unit tests, postgres migrations/seed integration checks and build. Root package scripts are build,typecheck,test,test:integration,test:e2e,generate:types,generate:importmap,migrate,migrate:create,seed,bootstrap. Use exact Node24.22.3 and npm lockfile. Pin actions SHA by verifying official GitHub refs if possible, otherwise tags and flag for root. Add Dependabot grouped Payload packages and lockfile updates, CodeQL, PR/issue templates, concise SECURITY.md if outside ownership ask root. Never inject secrets. Do not dispatch workflows or send external messages.
+
+No git commits/pushes; root coordinates. No subagents. Write docs/engineering/docs-ops-report.md summarising output and any runtime assumptions. Root handles local PostgreSQL, tests and README.
+

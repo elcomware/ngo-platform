@@ -1,0 +1,17 @@
+name: Feature request
+description: Propose an outcome for an NGO visitor, editor or operator.
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: User and workflow
+      description: Who needs this and what are they trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance checks
+      description: Describe an observable result and any roles, integrations or sensitive data involved. Use fictional examples.
+    validations:
+      required: true

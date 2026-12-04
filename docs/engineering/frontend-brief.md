@@ -1,0 +1,8 @@
+# Frontend lane task
+
+Read AGENTS.md and contracts.md. Implement the mature responsive public website and structured block renderer in this lane's owned files. Root handles data, runtime token resolver, admin, seed and /api/contact. Public site should be an editorial premium NGO design with a fictional Common Ground demo, deep green/coral palette, local Fraunces headings and DM Sans body. Use deliberate asymmetric composition and photography, restrained borders, clearly organised service discovery, strong typography. Avoid invented real endorsements and fake stats without demonstration labelling. No code details or feature roadmap in the NGO public navigation.
+
+Create all frontend routes named in the spec, usable listing/detail/search/filter where useful, accessible mobile navigation, footer, real forms calling /api/contact, loading/empty/error/not-found states, metadata, structured page renderer with every block in contracts.md. Styling must consume runtime theme variables, so colours/font/radius/density/layout changes actually alter the view. Build original SVG logo/patterns (code-native assets) and use lucide-react for UI icons. Do not modify src/lib/site.ts, theme.ts, CMS, root config or package files. Root will supply a raster image at /images/community-hero.webp and can supply more. Do not fabricate donation checkout; external configured donation URL or honest contact CTA.
+
+Use design-partner:design skill plus necessary references (canonical skill://plugins_6a9dc10fa94c8191ba6a8973f49509ea/design). Return an accessible working implementation. No git commits/pushes; root coordinates. No subagents. Write docs/engineering/frontend-report.md with changes, checks and concerns. Make checks after dependencies are present; tell root what remains.
+

@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.env*
+!.env.example
+media/
+.data/
+.cache/
+.worktrees/
+.superpowers/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log
+dist/
+.DS_Store
+

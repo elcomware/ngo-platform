@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build and verify PostgreSQL installation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
+        env:
+          POSTGRES_DB: ngo_ci
+          POSTGRES_USER: ngo_ci
+          POSTGRES_PASSWORD: ci-only-postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U ngo_ci -d ngo_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      DATABASE_URL: postgresql://ngo_ci:ci-only-postgres@127.0.0.1:5432/ngo_ci
+      SERVER_URL: http://localhost:3000
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.22.3
+          cache: npm
+      - name: Create ephemeral Payload secret
+        run: echo "PAYLOAD_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+      - run: npm ci
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+      - name: Generate Payload contracts
+        run: |
+          npm run generate:types
+          npm run generate:importmap
+      - run: npm run typecheck
+      - run: npm test
+      - name: Apply PostgreSQL migrations
+        run: |
+          npm run migrate
+          npm run migrate
+      - name: Verify empty installation
+        env:
+          INTEGRATION_EXPECT_EMPTY: 'true'
+        run: npm run test:integration
+      - name: Verify demo seed and application integration
+        env:
+          ALLOW_DEMO_SEED: 'true'
+          BOOTSTRAP_EMAIL: owner@example.test
+        run: |
+          export BOOTSTRAP_PASSWORD="$(openssl rand -hex 32)"
+          npm run bootstrap
+          npm run bootstrap
+          npm run seed
+          npm run seed
+          npm run test:integration
+      - run: npm run build
