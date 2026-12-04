@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { contrastRatio } from '../../src/platform/theme'
 import { workspaceStyleSheet, workspaceTokens } from '../../src/admin/workspace-tokens'
@@ -48,6 +49,15 @@ describe('Elcomware workspace theme contract', () => {
     expect(sheet).not.toContain('background: url')
     expect(workspaceTokens({ primaryColor: '#123456' })['--ngo-brand']).toBe('#123456')
     expect(workspaceStyleSheet({ radius: 'round' })).toMatch(/^:root\{--ngo-brand:/)
+  })
+})
+
+describe('workspace sidebar CSS integration', () => {
+  it('overrides Payload nav fade-out and hides the duplicate navigation toggle', () => {
+    const css = readFileSync(new URL('../../src/admin/workspace.css', import.meta.url), 'utf8')
+    const navigationRule = css.match(/\.nav\.ngo-nav\s*\{([^}]+)\}/)?.[1]
+    expect(navigationRule).toMatch(/opacity:\s*1\s*!important;/)
+    expect(css).toContain('.template-default:has(.ngo-nav) .template-default__nav-toggler {display:none!important;}')
   })
 })
 
