@@ -5,6 +5,8 @@ const nextConfig = {
   outputFileTracingExcludes: { '*': ['./.env*', './.cache/**', './.data/**', './media/**', './tests/**', './docs/**'] },
   poweredByHeader: false,
   reactStrictMode: true,
+  // Trusted, loopback-proxied development host. No wildcard or public exposure.
+  allowedDevOrigins: ['ngo-platform.test'],
   experimental: { serverActions: { bodySizeLimit: '2mb' } },
   async headers() {
     return [{ source: '/(.*)', headers: [

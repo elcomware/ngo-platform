@@ -20,6 +20,7 @@ An increment meets the Definition of Done when its demonstrated workflow works e
 | --- | --- | --- |
 | 0. Website and CMS foundation | 0.1–0.2 | Reusable demonstration, protected editorial workflow and deployment/recovery baseline |
 | 0.3 Existing-system interoperability | 0.3 | Optional CiviCRM read-only connector, provider contract and protected dashboard; no donor import or writeback |
+| 0.4 Premium administration | 0.4 | Role-aware Elcomware admin shell, branded login, live dashboard, shared design tokens and Windows development fixes |
 | 1. Client website launch | 1.1–1.2 | Branded content reviewed in staging, then a public client site with measured handoff |
 | 2. Community engagement | 2.1–2.2 | Enquiry ownership, event registration and consent-aware communications |
 | 3. Donors and fundraising | 3.1–3.2 | One hosted giving provider, reconciliation, donor history and campaign reporting |
@@ -68,6 +69,21 @@ An increment meets the Definition of Done when its demonstrated workflow works e
 **Release gate.** Pinned stable Payload packages, passed unit and integration/build CI, role enum migration, private preview instructions, credential and upstream-error redaction, and recorded evidence of an authorised CiviCRM sandbox before a real client connection.
 
 For parity decisions, see [Drupal/CiviCRM capability map](../integrations/drupal-parity.md).
+
+## Phase 0.4 — Premium administration experience
+
+**Sprint goal:** A staff member can sign in through a branded Payload login, use a responsive and permission-filtered workspace sidebar, read real overview counters and recently changed pages, and rebrand the staff experience through the existing validated organisation settings. The underlying Payload collections, authentication and publishing workflows remain operational.
+
+| Story | Acceptance for sprint review |
+| --- | --- |
+| P0-11. Premium administrative shell | Authenticated sidebar with real supported links, account/logout, public-site switch, keyboard focus and phone-width navigation. No unfinished CRM/HR capabilities shown as live. |
+| P0-12. Useful overview | Real published-page, draft, programme, event and enquiry counts subject to current grants. Quick actions open real CMS routes. Client can create and edit a page from the workspace. |
+| P0-13. Rebrand without rebuilding | Change a validated brand preset, colours, font, density, shape and organisation identity through the CMS and verify both public website and staff admin update. Optional uploaded organisation logo replaces the default mark. |
+| P0-14. Windows stability and regression protection | Fix the local development HMR origin, provide a bounded-memory Webpack option, supply browser favicon, and record analysis of memory, package import and session-preference logs without weakening authentication. Verify TypeScript, unit tests, database migrations and production build. |
+
+**Compatibility rule:** The redesign uses Payload's documented extension points rather than patching Payload internals. One narrow dependency on the exported but internal-tagged useNav hook is isolated behind the WorkspaceNavigationClient component and must be revalidated for major upgrades. See [admin architecture and rollback plan](../architecture/admin-workspace.md).
+
+**Not yet included:** Full custom per-collection editors, multi-instance reporting, a tenant-management page, or client-ready donor/grant/HR modules. Live screenshot review and cross-browser accessibility remain client acceptance gates.
 
 ## Phase 1 — Client website launch
 

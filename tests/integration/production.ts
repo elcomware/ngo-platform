@@ -100,7 +100,8 @@ async function verifyProduction() {
     const dashboard = await markup('/admin', true)
     requireCheck(
       /<h1\b[^>]*id="workspace-title"/i.test(dashboard) &&
-        dashboard.includes('aria-label="Workspace shortcuts"') &&
+        dashboard.includes('aria-label="Workspace navigation"') &&
+        dashboard.includes('data-ngo-workspace-tokens') &&
         dashboard.includes('/admin/collections/pages'),
       'Authenticated dashboard HTML did not contain the workspace and page shortcut.',
     )
@@ -216,7 +217,13 @@ async function verifyProduction() {
       (await homeColors()) === expectedColors({ ...branding, preset: next }),
       'Homepage did not adopt the updated runtime preset.',
     )
-    console.log('PASS live homepage branding change')
+    const adminAfterBranding = await markup('/admin', true)
+    const expectedAdminBrand = themeStyle({ ...branding, preset: next })['--color-primary']
+    requireCheck(
+      adminAfterBranding.includes('--ngo-brand:' + expectedAdminBrand + ';'),
+      'Admin dashboard did not adopt the updated organisation brand without a rebuild.',
+    )
+    console.log('PASS live homepage and admin branding changes')
 
     const pdf = await request('/api/media/file/community-activity-worksheet.pdf')
     status(pdf, 200, 'Published worksheet')

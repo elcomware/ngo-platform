@@ -37,6 +37,7 @@ Run integration tests against an isolated, migrated PostgreSQL database with a p
 
 - [Architecture](docs/architecture/overview.md)
 - [CMS and design customisation](docs/guides/customisation.md)
+- [Premium administration design and safe Payload upgrades](docs/architecture/admin-workspace.md)
 - [Deployment and environment settings](docs/guides/deployment.md)
 - [Secure Laragon/Windows setup](docs/guides/laragon-windows.md)
 - [Backup and recovery](docs/guides/backup-restore.md)
