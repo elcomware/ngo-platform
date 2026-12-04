@@ -40,6 +40,9 @@ Run integration tests against an isolated, migrated PostgreSQL database with a p
 - [Deployment and environment settings](docs/guides/deployment.md)
 - [Backup and recovery](docs/guides/backup-restore.md)
 - [Upgrades and rollback](docs/guides/upgrade.md)
+- [CiviCRM constituent integration (optional)](docs/integrations/civicrm.md)
+- [Drupal/CiviCRM capability comparison and roadmap](docs/integrations/drupal-parity.md)
+- [Private browser preview using GitHub Codespaces](docs/guides/codespaces.md)
 - [Security reporting](.github/SECURITY.md)
 
 Elcomware reserves rights in the original source. Third-party software retains its own terms.

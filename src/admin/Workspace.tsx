@@ -1,6 +1,8 @@
 import { createLocalReq, type Payload, type TypedUser } from 'payload'
 import { resolvePrincipal } from '../cms/access'
 import { can } from '../platform/permissions'
+import { getCiviCRMStatus } from '../integrations/registry'
+import { ConstituentWorkspace } from './ConstituentWorkspace'
 
 export function WorkspaceIcon() {
   return <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 22C7 10 20 6 20 6s13 4 13 16c0 7-6 12-13 12S7 29 7 22Z" fill="#24573d"/><path d="m13 22 7 6V14m0 9 8-7" stroke="#e5f1b3" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -21,6 +23,8 @@ export async function Workspace({ payload, user }: { payload: Payload; user: Typ
       {can(principal, 'branding.manage') && <a href="/admin/globals/branding">Branding</a>}
       {can(principal, 'organisation.manage') && <a href="/admin/globals/organisation">Organisation</a>}
     </nav>
+    {can(principal, 'integrations.inspect') &&
+      <ConstituentWorkspace status={getCiviCRMStatus()} canRead={can(principal, 'constituents.read')} />}
   </section>
 }
 

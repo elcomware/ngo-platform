@@ -29,6 +29,12 @@ INTEGRATION_BASE_URL="$SERVER_URL" node --import tsx tests/integration/http.ts
 
 The first script verifies server-rendered admin forms, publishing, preview, runtime branding and the PDF over real HTTP. The second verifies form persistence/throttling and password/session behaviour. Neither script prints credentials or session tokens. The regular `npm run test:integration` exercises the same database and access boundaries through in-process request handlers and is used in CI.
 
+## Optional existing systems
+
+The read-only CiviCRM bridge is an opt-in integration for an NGO that already uses a dedicated CRM. It is disabled by default. Administrators can inspect its state in the admin dashboard; constituent records require a separate grant. Do not activate it without CiviCRM APIv4 access and a privacy review. See [the integration guide](../integrations/civicrm.md).
+
+To reopen a browser-accessible demonstration after the local preview expires, see [GitHub Codespaces setup](codespaces.md). Each Codespace has independent temporary credentials.
+
 ## Next client increment
 
 Phase 1 applies the first client's identity, content, domain and hosting configuration, trains an editor/publisher pair, and verifies production backup and recovery. Subsequent phases deliver engagement, fundraising, volunteers/partners, grants, workforce/governance and reporting in usable increments. A website demonstration does not imply those operational modules have already been implemented.
