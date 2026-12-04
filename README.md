@@ -38,6 +38,7 @@ Run integration tests against an isolated, migrated PostgreSQL database with a p
 - [Architecture](docs/architecture/overview.md)
 - [CMS and design customisation](docs/guides/customisation.md)
 - [Deployment and environment settings](docs/guides/deployment.md)
+- [Secure Laragon/Windows setup](docs/guides/laragon-windows.md)
 - [Backup and recovery](docs/guides/backup-restore.md)
 - [Upgrades and rollback](docs/guides/upgrade.md)
 - [CiviCRM constituent integration (optional)](docs/integrations/civicrm.md)
