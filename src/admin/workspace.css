@@ -214,6 +214,10 @@
 /* On desktop a usable sidebar is always visible, regardless of a stale
    Payload nav-open preference. Mobile remains user-toggleable. */
 @media(min-width:851px){
+  /* Payload's persisted nav preference can allocate a zero-width grid column.
+     Our always-visible desktop sidebar needs its own stable grid track. */
+  .template-default:has(.ngo-nav) {grid-template-columns:272px minmax(0,1fr)!important;}
+  .template-default:has(.ngo-nav) > .template-default__wrap {width:100%;min-width:0;}
   .nav.ngo-nav, .nav.ngo-nav--closed {display:flex;position:sticky;top:0;height:100dvh;min-height:0;}
   .ngo-nav-reopen,.ngo-nav__close {display:none;}
 }
