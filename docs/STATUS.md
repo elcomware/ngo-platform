@@ -38,6 +38,10 @@ Dependabot is configured. Its initial GitHub Actions and Docker checks passed. T
 
 The source repository is the durable deliverable. The workspace preview is a review environment and is not a permanent client hosting service. Private preview credentials are delivered separately and are not in this repository.
 
+## Post-Phase-0 interoperability increment
+
+Phase 0.3 adds an opt-in read-only CiviCRM APIv4 constituent adapter for contacts, contributions, memberships and events. It remains disabled by default and does not import donor data, handle payment transactions or replace CiviCRM. A staff dashboard widget, server-side permission grants, tests, PostgreSQL migration, integration/architecture documentation and a private Codespaces preview configuration are included. The CI verification on the upgrade branch and any merged release are recorded on GitHub; a live CiviCRM sandbox and Codespaces runtime have not been verified in this repository's CI, and should be exercised before a client deployment. See [integration guide](integrations/civicrm.md) and [Codespaces preview setup](guides/codespaces.md).
+
 ## Deployment boundaries
 
 Production hosting/domain/TLS, SMTP delivery and a client S3 bucket are not provisioned. Docker is configured and statically checked; this workspace has no Docker daemon, so the container lifecycle and logical Docker restore have not been exercised. Object-storage restore remains an integration gate for a deployment that uses it. See [recovery evidence](engineering/recovery-evidence.md).

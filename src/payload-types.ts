@@ -206,6 +206,8 @@ export interface Role {
         | 'enquiries.read'
         | 'enquiries.manage'
         | 'audit.read'
+        | 'integrations.inspect'
+        | 'constituents.read'
       )[]
     | null;
   updatedAt: string;

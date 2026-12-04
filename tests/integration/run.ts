@@ -121,6 +121,21 @@ async function checkBootstrappedInstallation(payload: Payload) {
       return result.token
     })
 
+    await check('CiviCRM gateway rejects anonymous and ungranted editor access', async () => {
+      const { GET: getConstituents } = await import('../../src/app/api/integrations/civicrm/route')
+      const base = payload.config.serverURL + '/api/integrations/civicrm'
+      const anonymous = await getConstituents(new Request(base + '?resource=status'))
+      assert.equal(anonymous.status, 403)
+      const withoutGrant = await getConstituents(new Request(base + '?resource=contacts', {
+        headers: { Authorization: 'Bearer ' + token },
+      }))
+      assert.equal(withoutGrant.status, 403)
+      const withoutInspectGrant = await getConstituents(new Request(base + '?resource=status', {
+        headers: { Authorization: 'Bearer ' + token },
+      }))
+      assert.equal(withoutInspectGrant.status, 403)
+    })
+
     const draft = await check('the editor saves and reads a draft', async () => {
       const page = await payload.create({
         ...asEditor, collection: 'pages', draft: true,
