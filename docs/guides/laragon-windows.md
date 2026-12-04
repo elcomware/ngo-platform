@@ -8,7 +8,8 @@ The repository-root `.htaccess` intentionally denies all direct Apache file requ
 
 - Use Node.js 24.22.3 and a working local PostgreSQL database.
 - Follow the repository's standard environment, migrations, first-owner, and optional demo seeding instructions.
-- Start the Node server on local loopback with `npm run dev:laragon`, which uses the stable Webpack fallback on Windows and listens at `127.0.0.1:3000`. For comparative diagnosis, `npm run dev:laragon:turbopack` still starts the default Turbopack compiler. Stop the server before reinstalling packages.
+- For reliable local *review*, use the built application: stop any running `next dev`, run `npm run build` once, then `npm run start:laragon` on `127.0.0.1:3000`. This avoids dev-only HMR and cold recompilation behind Apache. Rebuild after changing code or upgrading dependencies.
+- For active coding, use `npm run dev:laragon` (Webpack) or `npm run dev:laragon:turbopack` (comparison). Both listen on loopback. Development mode requires working WebSocket forwarding from Apache for `/_next/hmr`; without it, React can leave the admin screen blank. Stop the server before reinstalling packages. Never run `next dev` and `next start` on the same port.
 - Set `SERVER_URL=http://ngo-platform.test` in your local private `.env`. This must match the browser origin for authentication and form protections. Do not commit `.env`.
 
 ## Laragon Apache virtual host
@@ -49,7 +50,11 @@ Then configure `ngo-platform.test.conf`:
     ProxyRequests Off
     ProxyPreserveHost On
     RequestHeader set X-Forwarded-Proto "http"
-    ProxyPass "/" "http://127.0.0.1:3000/" connectiontimeout=5 timeout=75
+    # Upgrade WebSocket connections for Next.js development HMR.
+    # Specific paths must come before the catch-all proxy.
+    ProxyPass "/_next/hmr" "http://127.0.0.1:3000/_next/hmr" upgrade=websocket connectiontimeout=5 timeout=3600
+    ProxyPass "/_next/webpack-hmr" "http://127.0.0.1:3000/_next/webpack-hmr" upgrade=websocket connectiontimeout=5 timeout=3600
+    ProxyPass "/" "http://127.0.0.1:3000/" connectiontimeout=5 timeout=120
     ProxyPassReverse "/" "http://127.0.0.1:3000/"
     Header always set X-Content-Type-Options "nosniff"
 </VirtualHost>
@@ -72,7 +77,7 @@ curl.exe -I http://ngo-platform.test/package.json
 
 The first three must be served by Next.js; private-file URLs must not return their file contents. Actual HTTP GET responses are the definitive check when HEAD behavior differs. If Node is stopped, Apache may return a proxy error; **it must never fall back to the project directory**.
 
-The server must remain running separately from Apache. Use the `dev:laragon` command for a loopback-bound development process. Do not use `npm run dev` for an untrusted network if it listens on all interfaces.
+The Node.js server must remain running separately from Apache. For stable editorial review, use `start:laragon` after a successful build; use `dev:laragon` only while modifying source code. Do not use `npm run dev` for an untrusted network if it listens on all interfaces. A development-mode WebSocket should complete the HTTP 101 handshake through the reverse proxy. Apache 2.4.47+ supports `upgrade=websocket` in `mod_proxy_http`. The route `/tenant/admin` is only a compatibility redirect to `/admin`, not an additional tenant management portal.
 
 If an earlier virtual host exposed `.env` (HTTP 200), rotate the database and Payload secrets and any other configured credentials after repairing the host. Apache might be listening on `0.0.0.0:80`; whether the exposure was limited to your machine depends on the firewall, LAN and port forwarding. Do not print or paste secrets into diagnostic logs.
 

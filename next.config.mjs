@@ -8,6 +8,11 @@ const nextConfig = {
   // Trusted, loopback-proxied development host. No wildcard or public exposure.
   allowedDevOrigins: ['ngo-platform.test'],
   experimental: { serverActions: { bodySizeLimit: '2mb' } },
+  // One installed NGO per deployment. Keep old /tenant/admin bookmarks working
+  // without presenting a separate or fictional multi-tenant admin interface.
+  async redirects() {
+    return [{ source: '/tenant/admin', destination: '/admin', permanent: false }]
+  },
   async headers() {
     return [{ source: '/(.*)', headers: [
       { key: 'X-Content-Type-Options', value: 'nosniff' },

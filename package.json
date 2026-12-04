@@ -11,6 +11,7 @@
     "dev": "next dev --hostname 0.0.0.0",
     "dev:laragon": "node --max-old-space-size=3072 ./node_modules/next/dist/bin/next dev --webpack --hostname 127.0.0.1",
     "dev:laragon:turbopack": "node --max-old-space-size=3072 ./node_modules/next/dist/bin/next dev --hostname 127.0.0.1",
+    "start:laragon": "node ./node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000",
     "build": "next build && node scripts/sanitize-build.mjs",
     "start": "next start --hostname 0.0.0.0",
     "typecheck": "tsc --noEmit",
