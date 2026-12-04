@@ -25,7 +25,7 @@ async function safeCount(
   try {
     if (collection === 'pages' && status === 'draft') {
       const latest = await payload.find({ collection: 'pages', overrideAccess: false, user, draft: true,
-        where: { _status: { equals: 'draft' } }, limit: 1, depth: 0, select: { id: true } })
+        where: { _status: { equals: 'draft' } }, limit: 1, depth: 0, select: { _status: true } })
       return latest.totalDocs
     }
     const result = await payload.count({
