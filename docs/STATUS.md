@@ -24,14 +24,19 @@ CI, CodeQL, dependency updates, pinned containers, source/build secret exclusion
 | Production build | Optimized standalone build completed; sanitizer removed generated dotenv copies; source dotenv remained private. |
 | Dependency audit | `npm audit --omit=dev` reported zero known vulnerabilities after documented targeted overrides. Point-in-time check only. |
 | Live browser | Production homepage, catalogue search, detail page, PDF link and real enquiry submission worked in the managed cloud browser; admin login page rendered. |
+| Live standalone HTTP | Owner login, dashboard and edit-form HTML, published hero rendering, signed-in draft preview, draft-cookie-only denial, runtime branding change, real PDF response, record deletion and public HTTP 404 passed. The actual network form and password/session suites also passed. |
 | Responsive/keyboard | Frontend fixture inspected at 1440px and 320px, with no horizontal overflow, keyboard menu/skip link and search/error states. Full cross-browser/screen-reader certification is outside this check. |
 | Recovery | Same-version offline PostgreSQL restore authenticated the owner; published content and three served media files matched source hashes. See recovery evidence. |
 
 The development server exceeded the preview environment's memory limit while compiling the admin. The preview uses the successful production standalone build under the managed preview service. No source behaviour was weakened for the preview.
 
-## Release finishing checks
+## Source and automated workflows
 
-Source publication, GitHub workflow results and live standalone authenticated HTTP acceptance are being recorded during handover. The source repository is the durable deliverable; the workspace preview is a review environment.
+The public `elcomware/ngo-platform` repository is enabled as a GitHub template. Source publication used a normal push, with no credentials, environment files, private database copies or uploaded user media in Git. The initial revision `9f87a326dbacceba977c466799ebdfb99c08ac30` passed [CI](https://github.com/elcomware/ngo-platform/actions/runs/47303430934) and [CodeQL](https://github.com/elcomware/ngo-platform/actions/runs/47303431203). The final routing correction and live acceptance tests run through the same required workflow files on the final head; consult the current commit's checks for that result.
+
+Dependabot is configured. Its initial GitHub Actions and Docker checks passed. The first npm update task hit its package-age filter because the deliberately pinned DOMPurify security patch was newer than the bot's minimum-age cutoff. Fresh `npm ci` and the production audit passed. The normal scheduled retry can reconsider that patch after the cutoff; the security pin was retained.
+
+The source repository is the durable deliverable. The workspace preview is a review environment and is not a permanent client hosting service. Private preview credentials are delivered separately and are not in this repository.
 
 ## Deployment boundaries
 

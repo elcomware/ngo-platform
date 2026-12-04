@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import {
   BookOpen,
   HandHeart,
@@ -274,7 +275,18 @@ function BlockView({
         !site.enabledModules.includes(b.collection)
       )
         return null
-      return <ContentFeed block={b} collection={b.collection} />
+      // The route has already resolved its page and publication status at this point.
+      return (
+        <Suspense
+          fallback={
+            <div className="wrap section" role="status">
+              Loading {b.collection}…
+            </div>
+          }
+        >
+          <ContentFeed block={b} collection={b.collection} />
+        </Suspense>
+      )
     }
     case 'contactForm':
       return (

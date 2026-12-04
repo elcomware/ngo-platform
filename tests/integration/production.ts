@@ -18,7 +18,13 @@ async function verifyProduction() {
   const base = new URL(configured).origin
   const origin = new URL(process.env.SERVER_URL || configured).origin
   let cookie = ''
-  const request = (path: string, method = 'GET', body?: object, authenticated = false) =>
+  const request = (
+    path: string,
+    method = 'GET',
+    body?: object,
+    authenticated = false,
+    requestCookie = authenticated ? cookie : '',
+  ) =>
     fetch(new URL(path, base), {
       method,
       redirect: 'manual',
@@ -27,7 +33,7 @@ async function verifyProduction() {
       headers: {
         origin,
         ...(body ? { 'content-type': 'application/json' } : {}),
-        ...(authenticated ? { cookie } : {}),
+        ...(requestCookie ? { cookie: requestCookie } : {}),
       },
       body: body ? JSON.stringify(body) : undefined,
     })
@@ -36,8 +42,8 @@ async function verifyProduction() {
       response.status === expected,
       `${operation} returned HTTP ${response.status}; expected ${expected}.`,
     )
-  const markup = async (path: string, authenticated = false) => {
-    const response = await request(path, 'GET', undefined, authenticated)
+  const markup = async (path: string, authenticated = false, requestCookie?: string) => {
+    const response = await request(path, 'GET', undefined, authenticated, requestCookie)
     status(response, 200, `GET ${path}`)
     requireCheck(
       response.headers.get('content-type')?.includes('text/html'),
@@ -145,6 +151,49 @@ async function verifyProduction() {
     status(denied, 403, 'Anonymous draft preview')
     console.log('PASS anonymous preview denied')
 
+    const draftHeading = `Unpublished revision ${slug}`
+    const draft = await request(
+      `/api/pages/${pageID}?draft=true&depth=0`,
+      'PATCH',
+      {
+        title: `Draft ${slug}`,
+        _status: 'draft',
+        layout: [{ blockType: 'hero', variant: 'minimal', heading: draftHeading }],
+      },
+      true,
+    )
+    status(draft, 200, 'Save an unpublished revision')
+    requireCheck((await draft.json()).doc?._status === 'draft', 'CMS did not save a draft revision.')
+    const live = await markup(`/${slug}`)
+    requireCheck(
+      live.includes(heading) && !live.includes(draftHeading),
+      'Anonymous page read exposed an unpublished revision.',
+    )
+    const entry = await request(`/api/preview?collection=pages&slug=${slug}`, 'GET', undefined, true)
+    status(entry, 307, 'Owner enters draft preview')
+    requireCheck(
+      entry.headers.get('location') === `/${slug}`,
+      'Preview did not redirect to the disposable page.',
+    )
+    const draftCookie = entry.headers
+      .getSetCookie()
+      .map((value) => value.split(';', 1)[0])
+      .find((pair) => /^__prerender_bypass=.+$/.test(pair))
+    requireCheck(draftCookie, 'Owner preview did not issue the Next draft cookie.')
+    const preview = await markup(`/${slug}`, false, `${cookie}; ${draftCookie}`)
+    requireCheck(
+      preview.includes(draftHeading) && !preview.includes(heading),
+      'Authenticated preview did not render the unpublished revision.',
+    )
+    const unsigned = await markup(`/${slug}`, false, draftCookie)
+    requireCheck(
+      unsigned.includes(heading) && !unsigned.includes(draftHeading),
+      'Draft cookie without a CMS session exposed the unpublished revision.',
+    )
+    console.log(
+      'PASS owner sees draft preview and anonymous visitors see only the published revision, including with the draft cookie',
+    )
+
     const branding = await readBranding()
     requireCheck(
       branding.preset === 'forest' || branding.preset === 'ocean' || branding.preset === 'earth',
@@ -193,8 +242,8 @@ async function verifyProduction() {
           (await readBranding()).preset === originalPreset && (await homeColors()) === originalColors,
           'Original branding was not restored.',
         )
-      } catch {
-        cleanup.push('restore original branding')
+      } catch (error) {
+        cleanup.push(error instanceof CheckFailure ? error.message : 'restore original branding')
       }
     }
     if (cookie && pageWriteAttempted) {
@@ -213,22 +262,29 @@ async function verifyProduction() {
           )
           if (match) pageID = match.id
         }
-        if (pageID !== undefined)
+        if (pageID !== undefined) {
           status(
             await request(`/api/pages/${pageID}`, 'DELETE', undefined, true),
             200,
             'Delete disposable page',
           )
-        status(await request(`/${slug}`), 404, 'Deleted test page')
-      } catch {
-        cleanup.push('remove disposable page')
+          status(
+            await request(`/api/pages/${pageID}?depth=0`, 'GET', undefined, true),
+            404,
+            'Fetch deleted fixture through Payload REST',
+          )
+          console.log('PASS disposable page absent through Payload REST by ID')
+        }
+        status(await request(`/${slug}`), 404, 'Fetch deleted fixture through public page route')
+      } catch (error) {
+        cleanup.push(error instanceof CheckFailure ? error.message : 'remove disposable page')
       }
     }
     if (cookie) {
       try {
         status(await request('/api/users/logout', 'POST', {}, true), 200, 'Session logout')
-      } catch {
-        cleanup.push('close test owner session')
+      } catch (error) {
+        cleanup.push(error instanceof CheckFailure ? error.message : 'close test owner session')
       }
     }
     requireCheck(!cleanup.length, `Cleanup failed: ${cleanup.join(', ')}.`)
