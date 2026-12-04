@@ -11,6 +11,7 @@ import {
   type Payload,
   type Where,
 } from 'payload'
+import { loadPageWorkspace, parsePageFilters } from '../../src/admin/pages-model'
 import type { Branding } from '../../src/payload-types'
 import { verifyPasswordSessions, verifyPublicForms } from './http'
 
@@ -184,6 +185,20 @@ async function checkBootstrappedInstallation(payload: Payload) {
       assert.equal((await response.json()).title, published.title)
       const preview = await payload.findByID({ ...asEditor, collection: 'pages', id: published.id, draft: true })
       assert.equal(preview.title, 'Synthetic replacement draft')
+    })
+
+    await check('page workspace shows live copies separately from drafts and protects its data', async () => {
+      const all = await loadPageWorkspace(payload, editor, parsePageFilters({ q: prefix }))
+      assert.equal(all.totalDocs, 2)
+      const pending = all.rows.find(row => row.id === published.id)
+      assert.equal(pending?.state, 'changed')
+      assert.equal(pending?.liveSlug, publicSlug)
+      assert.equal(all.rows.find(row => row.id === draft.id)?.state, 'draft')
+      const drafts = await loadPageWorkspace(payload, editor, parsePageFilters({ q: prefix, stage: 'draft' }))
+      assert.equal(drafts.totalDocs, 2)
+      const liveLatest = await loadPageWorkspace(payload, editor, parsePageFilters({ q: prefix, stage: 'published' }))
+      assert.equal(liveLatest.totalDocs, 0)
+      await assert.rejects(loadPageWorkspace(payload, null, parsePageFilters({ q: prefix })), Forbidden)
     })
 
     await check('an editor cannot change their own owner status or role grants', async () => {

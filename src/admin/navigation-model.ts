@@ -6,7 +6,7 @@ export function workspaceNavSections(principal: Principal | null): WorkspaceNavS
   const groups: WorkspaceNavSection[] = []
   const website: WorkspaceNavItem[] = [{ label: 'Overview', href: '/admin', icon: 'overview' }]
   if (can(principal, 'content.edit')) website.push(
-    { label: 'Website pages', href: '/admin/collections/pages', icon: 'pages' },
+    { label: 'Website pages', href: '/admin/collections/pages/workspace', icon: 'pages' },
     { label: 'Programmes', href: '/admin/collections/programmes', icon: 'programmes' },
     { label: 'Stories & updates', href: '/admin/collections/stories', icon: 'stories' },
     { label: 'Events', href: '/admin/collections/events', icon: 'events' },

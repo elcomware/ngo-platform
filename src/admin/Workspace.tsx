@@ -23,6 +23,11 @@ async function safeCount(
   status?: 'published' | 'draft',
 ): Promise<number | null> {
   try {
+    if (collection === 'pages' && status === 'draft') {
+      const latest = await payload.find({ collection: 'pages', overrideAccess: false, user, draft: true,
+        where: { _status: { equals: 'draft' } }, limit: 1, depth: 0, select: { _status: true } })
+      return latest.totalDocs
+    }
     const result = await payload.count({
       collection,
       overrideAccess: false,
@@ -39,6 +44,7 @@ async function recentPages(payload: Payload, user: TypedUser): Promise<RecentPag
   try {
     const { docs } = await payload.find({
       collection: 'pages',
+      draft: true,
       overrideAccess: false,
       user,
       sort: '-updatedAt',
@@ -48,7 +54,7 @@ async function recentPages(payload: Payload, user: TypedUser): Promise<RecentPag
     return docs.map((page) => ({
       id: page.id,
       title: typeof page.title === 'string' ? page.title : 'Untitled page',
-      status: page._status === 'published' ? 'Published' : 'Draft',
+      status: page._status === 'published' ? 'Published' : 'Draft changes',
       updatedAt: new Date(page.updatedAt).toLocaleDateString('en', { month: 'short', day: 'numeric' }),
     }))
   } catch {
@@ -60,7 +66,7 @@ export function dashboardActions(principal: Principal | null): QuickAction[] {
   const actions: QuickAction[] = []
   if (can(principal, 'content.edit')) actions.push(
     { label: 'Create a page', href: '/admin/collections/pages/create', icon: Plus, detail: 'Build a new page with reusable sections' },
-    { label: 'Review content', href: '/admin/collections/pages', icon: FilePenLine,
+    { label: 'Review content', href: '/admin/collections/pages/workspace', icon: FilePenLine,
       detail: canPublish(principal) ? 'Review drafts and publish approved pages' : 'Edit and preview drafts for a publisher' },
   )
   if (can(principal, 'media.manage'))
@@ -93,8 +99,8 @@ export async function Workspace({ payload, user }: { payload: Payload; user: Typ
   ])
   const counts: Summary[] = [
     ...(showContent ? [
-      { label: 'Published pages', value: published, href: '/admin/collections/pages', icon: FileText, note: 'On the website' },
-      { label: 'Page drafts', value: drafts, href: '/admin/collections/pages', icon: FileClock, note: 'Not yet public' },
+      { label: 'Live pages', value: published, href: '/admin/collections/pages/workspace', icon: FileText, note: 'Published copies' },
+      { label: 'Draft changes', value: drafts, href: '/admin/collections/pages/workspace?stage=draft', icon: FileClock, note: 'Latest version not public' },
       { label: 'Programmes', value: programmes, href: '/admin/collections/programmes', icon: HeartHandshake, note: 'Content records' },
       { label: 'Events', value: events, href: '/admin/collections/events', icon: CalendarRange, note: 'Event records' },
     ] : []),
@@ -178,7 +184,7 @@ export async function Workspace({ payload, user }: { payload: Payload; user: Typ
             <span className="ngo-workspace__recent-main"><strong>{page.title}</strong><small>Updated {page.updatedAt}</small></span>
             <span className={'ngo-workspace__status' + (page.status === 'Published' ? ' ngo-workspace__status--published' : '')}>{page.status}</span>
           </a>) : <p className="ngo-workspace__empty">No pages yet. Your next story starts with a new page.</p>}
-          <a className="ngo-workspace__text-link" href="/admin/collections/pages">Manage all pages <ArrowRight size={15} aria-hidden="true"/></a>
+          <a className="ngo-workspace__text-link" href="/admin/collections/pages/workspace">Manage all pages <ArrowRight size={15} aria-hidden="true"/></a>
         </div> : <div className="ngo-workspace__permissions-note">
           <ShieldCheck size={29} aria-hidden="true"/>
           <strong>Designed around your role</strong>

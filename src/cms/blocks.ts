@@ -13,7 +13,7 @@ const items = (fields: Field[], maxRows: number): Field => ({
   fields,
 })
 
-export const contentBlocks: Block[] = [
+const blockLibrary: Block[] = [
   {
     slug: 'hero',
     fields: [
@@ -84,3 +84,65 @@ export const contentBlocks: Block[] = [
     ],
   },
 ]
+
+/** Visual picker metadata only: persisted slugs and fields are unchanged. */
+const presentation: Record<string, { label: string; description: string; group: string }> = {
+  "hero": {
+    "label": "Hero section",
+    "description": "Lead with a strong headline and image",
+    "group": "Page introductions"
+  },
+  "richText": {
+    "label": "Rich text",
+    "description": "Formatted text and editorial content",
+    "group": "Content"
+  },
+  "featureGrid": {
+    "label": "Feature grid",
+    "description": "Arrange highlights into columns",
+    "group": "Content"
+  },
+  "imageText": {
+    "label": "Image and text",
+    "description": "Pair a visual with a narrative",
+    "group": "Content"
+  },
+  "stats": {
+    "label": "Impact statistics",
+    "description": "Show key figures with context",
+    "group": "Content"
+  },
+  "callToAction": {
+    "label": "Call to action",
+    "description": "Guide visitors to a next step",
+    "group": "Engagement"
+  },
+  "faq": {
+    "label": "Frequently asked questions",
+    "description": "Answer common questions",
+    "group": "Content"
+  },
+  "logoCloud": {
+    "label": "Partner logos",
+    "description": "Present supporters and partners",
+    "group": "Content"
+  },
+  "contentFeed": {
+    "label": "Content feed",
+    "description": "Display recent stories or programmes",
+    "group": "Dynamic content"
+  },
+  "contactForm": {
+    "label": "Contact form",
+    "description": "Collect enquiries or volunteer interest",
+    "group": "Engagement"
+  }
+}
+export const contentBlocks: Block[] = blockLibrary.map(block => {
+  const meta = presentation[block.slug]
+  if (!meta) return block
+  return { ...block, labels: { singular: meta.label, plural: meta.label }, admin: {
+    ...block.admin, group: meta.group,
+    images: { thumbnail: { url: '/admin-blocks/' + block.slug + '.svg', alt: meta.description } },
+  } }
+})

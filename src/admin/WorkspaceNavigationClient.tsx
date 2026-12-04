@@ -40,6 +40,7 @@ const icons: Record<WorkspaceIcon, LucideIcon> = {
 }
 
 function isActive(path: string, href: string) {
+  if (href === '/admin/collections/pages/workspace') return path === '/admin/collections/pages' || path.startsWith('/admin/collections/pages/')
   return path === href || (href !== '/admin' && path.startsWith(href + '/'))
 }
 

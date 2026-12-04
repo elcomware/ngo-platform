@@ -254,6 +254,9 @@ export interface Page {
    */
   slug: string;
   summary?: string | null;
+  /**
+   * Choose a section from the visual library. Expand to edit, or reorder sections to compose the page.
+   */
   layout?:
     | (
         | {
