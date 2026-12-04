@@ -110,8 +110,9 @@
 .ngo-nav-reopen {position:fixed;top:13px;left:13px;z-index:100;display:grid;place-items:center;padding:11px;background:var(--ngo-deep);color:white;border:0;border-radius:var(--ngo-radius-md);box-shadow:var(--ngo-shadow);cursor:pointer;}
 .ngo-nav-reopen:focus-visible {outline:3px solid var(--ngo-ring);outline-offset:3px;}
 .ngo-nav-scrim {display:none;}
-/* The custom menu owns its open/close button. Hide Payload's duplicate. */
-.template-default:has(.ngo-nav) .template-default__nav-toggler {display:none!important;}
+/* Payload renders its default nav toggler in a sibling wrapper OUTSIDE
+   .template-default. The custom NGO menu owns the responsive toggle. */
+.template-default__nav-toggler-wrapper {display:none!important;}
 
 /* Editorial dashboard, not a simulated generic CMS overview. */
 .ngo-workspace {color:var(--ngo-ink);padding:clamp(18px,3vw,42px);max-width:var(--ngo-max-content);margin:0 auto;min-width:0;}
