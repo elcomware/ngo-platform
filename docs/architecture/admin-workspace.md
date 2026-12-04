@@ -30,6 +30,12 @@ system, role-filtered navigation, dashboard, login identity and module shells.
   components or token categories still need versioned implementation.
 - A local SVG and favicon use original source artwork.
 
+## Staff design-system discipline
+
+The admin uses one body/heading sans-serif font (resolved from the public theme's verified body font); the public NGO website can retain its editorial heading font. A compact server-generated semantic token map bounds staff corner radius to 0/8/12/16-pixel tiers instead of independently rounded panels and controls. Primary/accent brand choices continue to drive logo treatment and navigation, while staff surfaces use consistent neutral ink, backgrounds and borders. No new arbitrary style attributes enter from CMS data.
+
+The dashboard uses a shorter, task-first overview banner, real counts and action panels. A restricted user's action description must describe **their** actual grant: a `content.edit` user without `content.publish` prepares drafts for someone authorised to publish. The access panel displays role scope computed on the server and can verify the user's existing session from `/api/users/me` only on request. It cannot elevate privileges or replace server authorisation.
+
 ## Trust and permissions
 
 workspaceNavSections only exposes links a staff user may need. It is not

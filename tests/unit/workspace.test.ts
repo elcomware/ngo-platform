@@ -1,8 +1,11 @@
 import { readFileSync } from 'node:fs'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { contrastRatio } from '../../src/platform/theme'
 import { workspaceStyleSheet, workspaceTokens } from '../../src/admin/workspace-tokens'
 import { workspaceNavSections } from '../../src/admin/navigation-model'
+import { AccessStatus } from '../../src/admin/AccessStatus'
 import type { Principal } from '../../src/platform/permissions'
 
 const reader: Principal = { id: 7, owner: false, permissions: new Set() }
@@ -33,10 +36,16 @@ describe('Elcomware workspace theme contract', () => {
   it('applies organisation font, spacing, corner and density settings', () => {
     const editorial = workspaceTokens({ headingFont: 'editorial', density: 'comfortable', radius: 'soft' })
     const compact = workspaceTokens({ headingFont: 'sans', density: 'compact', radius: 'square', contentWidth: 'standard' })
-    expect(editorial['--ngo-heading-font']).toContain('Fraunces')
+    expect(editorial['--ngo-heading-font']).toContain('DM Sans')
+    expect(editorial['--ngo-heading-font']).toBe(editorial['--ngo-body-font'])
     expect(compact['--ngo-heading-font']).toContain('DM Sans')
     expect(compact['--ngo-space']).toBe('14px')
     expect(compact['--ngo-radius-lg']).toBe('0px')
+    expect(editorial['--ngo-radius-md']).toBe('8px')
+    expect(editorial['--ngo-radius-lg']).toBe('12px')
+    const rounded = workspaceTokens({ radius: 'round' })
+    expect(rounded['--ngo-radius-md']).toBe('10px')
+    expect(rounded['--ngo-radius-lg']).toBe('16px')
     expect(compact['--ngo-max-content']).toBe('1160px')
   })
 
@@ -61,6 +70,25 @@ describe('workspace sidebar CSS integration', () => {
     // :has(.ngo-nav) selector never matches the redundant toggle.
     expect(css).toContain('.template-default__nav-toggler-wrapper {display:none!important;}')
     expect(css).not.toContain('.template-default:has(.ngo-nav) .template-default__nav-toggler')
+  })
+})
+
+describe('account access guidance', () => {
+  it('explains the owner self-protection rule without weakening it', () => {
+    const html = renderToStaticMarkup(createElement(AccessStatus, {
+      subjectID: 1, isOwner: true, mayEdit: true, mayPublish: true,
+    }))
+    expect(html).toContain('Platform owner')
+    expect(html).toContain('cannot remove your own owner status')
+    expect(html).toContain('Verify sign-in')
+    expect(html).not.toContain('sign-in is active')
+  })
+  it('explains that content editors cannot publish', () => {
+    const html = renderToStaticMarkup(createElement(AccessStatus, {
+      subjectID: 7, isOwner: false, mayEdit: true, mayPublish: false,
+    }))
+    expect(html).toContain('Content editor')
+    expect(html).toContain('Publishing and restricted settings require additional grants')
   })
 })
 
