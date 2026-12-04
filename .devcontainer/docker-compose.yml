@@ -1,0 +1,28 @@
+services:
+  app:
+    build: .
+    command: sleep infinity
+    user: node
+    volumes:
+      - ..:/workspaces/ngo-platform:cached
+    environment:
+      CODESPACE_NAME: ${CODESPACE_NAME:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+  postgres:
+    image: postgres:17.12-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ngo_platform
+      POSTGRES_USER: ngo
+      POSTGRES_PASSWORD: codespace-only-dev-password
+    volumes:
+      - ngo_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ngo -d ngo_platform"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  ngo_postgres:

@@ -9,6 +9,8 @@ export const permissions = [
   'enquiries.read',
   'enquiries.manage',
   'audit.read',
+  'integrations.inspect',
+  'constituents.read',
 ] as const
 
 export type Permission = (typeof permissions)[number]

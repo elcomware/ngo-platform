@@ -19,6 +19,7 @@ An increment meets the Definition of Done when its demonstrated workflow works e
 | Phase | Planned sprint range | Release outcome |
 | --- | --- | --- |
 | 0. Website and CMS foundation | 0.1–0.2 | Reusable demonstration, protected editorial workflow and deployment/recovery baseline |
+| 0.3 Existing-system interoperability | 0.3 | Optional CiviCRM read-only connector, provider contract and protected dashboard; no donor import or writeback |
 | 1. Client website launch | 1.1–1.2 | Branded content reviewed in staging, then a public client site with measured handoff |
 | 2. Community engagement | 2.1–2.2 | Enquiry ownership, event registration and consent-aware communications |
 | 3. Donors and fundraising | 3.1–3.2 | One hosted giving provider, reconciliation, donor history and campaign reporting |
@@ -50,6 +51,23 @@ An increment meets the Definition of Done when its demonstrated workflow works e
 **Release gate.** The route, CMS, publishing, permissions, theme, form, migration and production-build checks have recorded results. A demonstrated empty install reaches health after migrations, and the seed retains the expected record count after a second run. The repository includes operator runbooks, container and object-storage configuration and verifiable asset provenance. Record separately where container or hosted checks require an environment that is still pending.
 
 **Excluded scope.** Client hosting and domain launch, email delivery, in-platform payments, registration, donor CRM, case management and staff workflows sit in later increments.
+
+## Phase 0.3 — Reuse mature nonprofit software (integration foundation)
+
+**Sprint goal:** A platform owner can enable a separately hosted CiviCRM sandbox and let a narrowly authorised staff role inspect a small page of existing contacts, contributions, memberships or events without importing records, editing the CRM, or weakening the public website. The staff dashboard displays the integration status without exposing credentials. This is an optional foundation increment, not a donor CRM release.
+
+| Story | Acceptance for the Sprint Review |
+| --- | --- |
+| P0-07. As an operator I can choose to connect an existing CRM. | Default is disabled. Configure only an approved HTTPS APIv4 endpoint and a server-side AuthX key. Missing or invalid settings produce a safe state and do not stop public publishing. |
+| P0-08. As an owner I can delegate integration inspection and constituent reading separately. | Owner-only defaults, new database grant options, allowed and denied access through the protected API, and no transfer of credentials, raw unknown fields or external error bodies. |
+| P0-09. As an authorised fundraising staff member I can inspect existing constituent records. | Four fixed read-only record categories, bounded pagination, error handling, no database replication and a usable dashboard section. Test with a mocked API; a live CRM sandbox remains a client-specific integration gate. |
+| P0-10. As an operator I can open a fresh browser-based review installation. | Codespaces configuration provisions an isolated PostgreSQL demo, generates private credentials, starts the website, and exposes a GitHub-authenticated private forwarded port. No permanent production deployment is implied. |
+
+**Dependencies and risk.** The existing Phase 0 permissions and migration system, an optional CiviCRM APIv4 sandbox, and independent deployment secrets. Protect CRM data as restricted material. Keep donor transaction writing, payment callbacks, consent changes and scheduled syncing in their later releases.
+
+**Release gate.** Pinned stable Payload packages, passed unit and integration/build CI, role enum migration, private preview instructions, credential and upstream-error redaction, and recorded evidence of an authorised CiviCRM sandbox before a real client connection.
+
+For parity decisions, see [Drupal/CiviCRM capability map](../integrations/drupal-parity.md).
 
 ## Phase 1 — Client website launch
 

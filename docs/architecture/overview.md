@@ -21,6 +21,7 @@ flowchart TD
 | Accounts and audit | An explicit owner-bootstrap operation, named staff, server-side role grants and field access, and audit metadata about changes. Published and draft records are distinguished at access boundaries. |
 | Enquiries | The public form endpoint validates origin and input, applies abuse controls and creates an internal enquiry. The Payload collection permits authorised staff access. The workflow collects contact, volunteering and newsletter interest. |
 | Storage and release | PostgreSQL schema migrations, explicit demonstration seed, filesystem or configured S3-compatible media, health endpoint and independent environment settings. |
+| NGO interoperability | A provider-neutral, read-only constituent contract with an opt-in CiviCRM APIv4 adapter. Existing CiviCRM remains the source of truth. API and admin access require new stored grants; the integration is disabled by default and never stores CRM secrets in Payload. |
 
 Check [Phase 0 status](../STATUS.md) for verification of these contracts in the current revision. See [customisation](../guides/customisation.md) and [deployment](../guides/deployment.md) for the corresponding tasks.
 
