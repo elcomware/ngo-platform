@@ -144,6 +144,7 @@ export async function Workspace({ payload, user }: { payload: Payload; user: Typ
       </a>)}
     </div>}
     <AccessStatus
+      subjectID={user.id}
       isOwner={principal?.owner === true}
       mayEdit={can(principal, 'content.edit')}
       mayPublish={canPublish(principal)}

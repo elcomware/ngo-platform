@@ -9,7 +9,8 @@ type SessionState = 'unchecked' | 'checking' | 'active' | 'expired' | 'unavailab
  * Clarifies roles and login/session expiry; does not override or duplicate
  * Payload's server-side authorisation decisions.
  */
-export function AccessStatus({ isOwner, mayEdit, mayPublish }: {
+export function AccessStatus({ subjectID, isOwner, mayEdit, mayPublish }: {
+  subjectID: string | number
   isOwner: boolean
   mayEdit: boolean
   mayPublish: boolean
@@ -29,7 +30,10 @@ export function AccessStatus({ isOwner, mayEdit, mayPublish }: {
       }
       const result: unknown = await response.json()
       const user = result && typeof result === 'object' && 'user' in result ? result.user : null
-      setSession(user && typeof user === 'object' && 'id' in user ? 'active' : 'expired')
+      // A different account may have logged in in another tab. Do not label
+      // the current session active for an older, server-rendered role summary.
+      const liveID = user && typeof user === 'object' && 'id' in user ? user.id : null
+      setSession(liveID != null && String(liveID) === String(subjectID) ? 'active' : 'expired')
     } catch {
       setSession('unavailable')
     }

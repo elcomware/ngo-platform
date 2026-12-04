@@ -76,7 +76,7 @@ describe('workspace sidebar CSS integration', () => {
 describe('account access guidance', () => {
   it('explains the owner self-protection rule without weakening it', () => {
     const html = renderToStaticMarkup(createElement(AccessStatus, {
-      isOwner: true, mayEdit: true, mayPublish: true,
+      subjectID: 1, isOwner: true, mayEdit: true, mayPublish: true,
     }))
     expect(html).toContain('Platform owner')
     expect(html).toContain('cannot remove your own owner status')
@@ -85,7 +85,7 @@ describe('account access guidance', () => {
   })
   it('explains that content editors cannot publish', () => {
     const html = renderToStaticMarkup(createElement(AccessStatus, {
-      isOwner: false, mayEdit: true, mayPublish: false,
+      subjectID: 7, isOwner: false, mayEdit: true, mayPublish: false,
     }))
     expect(html).toContain('Content editor')
     expect(html).toContain('Publishing and restricted settings require additional grants')
