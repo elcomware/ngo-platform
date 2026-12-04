@@ -67,6 +67,9 @@
   display:flex;
   flex-direction:column;
   flex-shrink:0;
+  /* Payload's own .nav open-state animation sets opacity:0.
+     Our custom navigation must remain visible when the sidebar has space. */
+  opacity:1 !important;
   box-shadow:none;
   max-width:calc(100vw - 48px);
   overflow:visible;
@@ -107,6 +110,8 @@
 .ngo-nav-reopen {position:fixed;top:13px;left:13px;z-index:100;display:grid;place-items:center;padding:11px;background:var(--ngo-deep);color:white;border:0;border-radius:var(--ngo-radius-md);box-shadow:var(--ngo-shadow);cursor:pointer;}
 .ngo-nav-reopen:focus-visible {outline:3px solid var(--ngo-ring);outline-offset:3px;}
 .ngo-nav-scrim {display:none;}
+/* The custom menu owns its open/close button. Hide Payload's duplicate. */
+.template-default:has(.ngo-nav) .template-default__nav-toggler {display:none!important;}
 
 /* Editorial dashboard, not a simulated generic CMS overview. */
 .ngo-workspace {color:var(--ngo-ink);padding:clamp(18px,3vw,42px);max-width:var(--ngo-max-content);margin:0 auto;min-width:0;}
