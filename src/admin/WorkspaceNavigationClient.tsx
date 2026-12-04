@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useEffect } from 'react'
 import { BrandLogo } from './BrandMark'
 
 export type WorkspaceIcon = 'overview' | 'pages' | 'programmes' | 'stories' | 'events' |
@@ -56,6 +57,15 @@ export function WorkspaceNavigationClient({
 }) {
   const pathname = usePathname()
   const { navOpen, navRef, setNavOpen } = useNav()
+  useEffect(() => {
+    const large = window.matchMedia('(min-width: 851px)')
+    // The admin has a persistent sidebar on desktop; a stale saved Payload
+    // preference must not collapse its grid into an empty first column.
+    const sync = () => setNavOpen(large.matches)
+    sync()
+    large.addEventListener('change', sync)
+    return () => large.removeEventListener('change', sync)
+  }, [setNavOpen])
   return <>
     {!navOpen && <button type="button" className="ngo-nav-reopen" onClick={() => setNavOpen(true)}
       aria-label="Open workspace navigation"><Menu size={21} aria-hidden="true" /></button>}
