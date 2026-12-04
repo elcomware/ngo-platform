@@ -8,7 +8,7 @@ The repository-root `.htaccess` intentionally denies all direct Apache file requ
 
 - Use Node.js 24.22.3 and a working local PostgreSQL database.
 - Follow the repository's standard environment, migrations, first-owner, and optional demo seeding instructions.
-- Start the Node server on local loopback with `npm run dev:laragon`, which listens at `127.0.0.1:3000`.
+- Start the Node server on local loopback with `npm run dev:laragon`, which uses the stable Webpack fallback on Windows and listens at `127.0.0.1:3000`. For comparative diagnosis, `npm run dev:laragon:turbopack` still starts the default Turbopack compiler. Stop the server before reinstalling packages.
 - Set `SERVER_URL=http://ngo-platform.test` in your local private `.env`. This must match the browser origin for authentication and form protections. Do not commit `.env`.
 
 ## Laragon Apache virtual host

@@ -24,8 +24,9 @@ export default buildConfig({
     user: 'users', importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: '— NGO Platform', description: 'Your organisation’s content and digital workspace.' },
     components: {
-      beforeDashboard: ['/admin/Workspace#Workspace'],
-      beforeLogin: ['/admin/Workspace#LoginWelcome'],
+      Nav: '/admin/WorkspaceNavigation#WorkspaceNavigation',
+      views: { dashboard: { Component: '/admin/WorkspaceDashboardView#WorkspaceDashboardView' } },
+      beforeLogin: ['/admin/BrandIdentity#LoginWelcome'],
       graphics: { Logo: '/admin/Workspace#WorkspaceLogo', Icon: '/admin/Workspace#WorkspaceIcon' },
     },
   },
